@@ -1,12 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="motion-safe:scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Misión 5 · Pixel Perfect</title>
+    <meta name="description" content="CastAnimation, la app para ver anime que recuerda por dónde vas y esconde los spoilers" />
+    <title>CastAnimation · Un capítulo más y a dormir</title>
   </head>
-  <body>
+  <!--Toda la web presentará los estilos claros que propusimos en index.css y en caso de que sea dark los pondremos en oscro-->
+  <body class="bg-white bg-manga text-tinta dark:bg-tinta dark:bg-manga-oscuro dark:text-white">
+    <!--En caso de que el navegador tenga JavaScript desactivado, React no puede pintar la web y mostramos este mensaje-->
+    <noscript>
+      <p class="p-6 text-center text-lg font-bold">CastAnimation necesita JavaScript para mostrarse. Actívalo y recarga la página.</p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

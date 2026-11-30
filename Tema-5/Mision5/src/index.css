@@ -1,1 +1,69 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito/wght.css'; /*Letra redondeada que usamos en toda la web*/
+
+/*Todo el css que sea común a los componentes irá en index.css*/
+
+/* @theme: aquí invento colores. Cada --color-X crea bg-X, text-X y border-X */
+@theme {
+  --color-marca: #ff640a; /* naranja: fondo del botón */
+  --color-marca-claro: #ff8a47; /* naranja claro: al pasar el ratón */
+  --color-marca-oscuro: #b84500; /* naranja oscuro: borde del botón */
+  --color-tinta: #000000; /* negro: letra del botón y fondo oscuro */
+  --color-carbon: #151515; /*Cajas en modo oscuro*/
+  --color-gris: #4a4a4a; /*Texto secundario en claro*/
+  --color-gris-claro: #c4c4c4; /*Texto secundario en oscuro*/
+  --color-gris-suave: #f2f2f2; /*Botón blanco al pasar el ratón*/
+  --color-borde: #d6d6d6; /*Bordes en claro*/
+  --color-borde-oscuro: #3d3d3d; /*Bordes en oscuro*/
+
+  /*El fondo es el mismo dibujo, uno sobre blanco y otro sobre negro*/
+  --background-image-manga: url('/fondo-claro.svg');
+  --background-image-manga-oscuro: url('/fondo-oscuro.svg'); /* personajes sobre negro */
+
+  --font-sans: 'Nunito Variable', sans-serif;
+  --container-pagina: 64rem; /*Ancho máximo de la web para que no se estire en pantallas grandes*/
+
+  /*Cada animación ejecuta el @keyframes que tiene su nombre*/
+  --animate-entrada: entrada 0.7s ease-out both;
+  --animate-flotar: flotar 3s ease-in-out infinite;
+  --animate-flotar-lento: flotar 4s ease-in-out infinite;
+  --animate-cinta: cinta 30s linear infinite;
+
+  /*Empieza transparente y más abajo, y acaba visible en su sitio*/
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /*Sube un poco a mitad de la animación y vuelve a bajar*/
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.75rem);
+    }
+  }
+
+  /*Como los géneros están repetidos, al movernos la mitad volvemos a estar como al principio y no se nota el salto*/
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/*Es la misma animación de entrada, pero en vez de ir por tiempo va según bajamos por la página*/
+/*En caso de que el navegador no conozca animation-timeline, la animación se ejecuta al cargar y ya está*/
+@utility entrada-al-bajar {
+  animation: var(--animate-entrada);
+  animation-timeline: view();
+  animation-range: entry 0% cover 25%;
+}
