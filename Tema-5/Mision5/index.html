@@ -1,13 +1,21 @@
 <!doctype html>
-<html lang="es" class="scheme-light-dark motion-safe:scroll-smooth">
+<!--Con scheme avisamos al navegador del modo en el que estamos, de esta manera la barra de scroll también se pone oscura-->
+<html lang="es" class="scheme-light motion-safe:scroll-smooth dark:scheme-dark">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      //Si el usuario ya eligió un modo con el botón lo tenemos en localStorage, y en caso de que no, empezamos con el de su ordenador
+      //Va aquí arriba para que se haga antes de pintar la web, si no en oscuro se vería un momento en blanco
+      const modo = localStorage.getItem('modo')
+      const oscuro = modo ? modo === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.classList.toggle('dark', oscuro)
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="CastAnimation, la app para ver anime que recuerda por dónde vas y esconde los spoilers" />
     <title>CastAnimation · Un capítulo más y a dormir</title>
   </head>
-  <!--Toda la web presentará los estilos claros que propusimos en index.css y en caso de que sea dark los pondremos en oscro-->
+  <!--Toda la web presentará los estilos claros que propusimos en index.css y en caso de que sea dark los pondremos en oscuro-->
   <body class="bg-white bg-manga text-tinta dark:bg-tinta dark:bg-manga-oscuro dark:text-white">
     <!--En caso de que el navegador tenga JavaScript desactivado, React no puede pintar la web y mostramos este mensaje-->
     <noscript>

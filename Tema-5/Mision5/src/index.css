@@ -3,6 +3,9 @@
 
 /*Todo el css que sea común a los componentes irá en index.css*/
 
+/*Por defecto dark mira el modo del ordenador. Con @custom-variant hacemos que mire si el html tiene la clase dark, de esta manera podemos cambiarlo con un botón*/
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* @theme: aquí invento colores. Cada --color-X crea bg-X, text-X y border-X */
 @theme {
   --color-marca: #ff640a; /* naranja: fondo del botón */
