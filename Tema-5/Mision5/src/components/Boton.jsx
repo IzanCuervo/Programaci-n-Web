@@ -6,9 +6,9 @@ const colores = {
 }
 
 //Aquí está lo que comparten los dos botones. Con border-b-4 el borde de abajo es más gordo y parece una tecla, y con active baja un poco al pulsarlo
-//focus-visible pinta un marco alrededor cuando llegamos al botón con el tabulador
+//focus-visible pinta un marco alrededor cuando llegamos al botón con el tabulador. Es negro en claro y blanco en oscuro para que también se distinga en la caja naranja del final
 const comun =
-  'block rounded-2xl border-2 border-b-4 px-6 py-3 text-center font-extrabold active:translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-marca-oscuro dark:focus-visible:outline-marca-claro'
+  'block rounded-2xl border-2 border-b-4 px-6 py-3 text-center font-extrabold active:translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-tinta dark:focus-visible:outline-white'
 
 //children es el texto que escribimos entre <Boton> y </Boton>
 //En caso de que no le pasemos el tipo, o que el tipo no exista, con ?? nos quedamos con los colores del principal
