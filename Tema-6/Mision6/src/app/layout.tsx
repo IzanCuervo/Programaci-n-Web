@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
-import Menu from "./components/menu";
-import Pie from "./components/pie";
+import Menu from "@/components/Menu";
+import Pie from "@/components/Pie";
 import "./globals.css";
 
 // Cuando Next compila la fuente se descarga de Google y la sirve desde mi web
