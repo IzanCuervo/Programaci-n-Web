@@ -59,11 +59,11 @@ export function adaptarAnime(dato: AnimeKitsu): Anime {
   };
 }
 
-//Pide a Kitsu el anime que tiene ese slug
-// Devuelve null si no existe y lanza un error si Kitsu falla
-
-export async function obtenerAnime(slug: string): Promise<Anime | null> {
-  const respuesta = await fetch(`${KITSU_URL}/anime?filter[slug]=${encodeURIComponent(slug)}`, {
+//Hace la petición a Kitsu y devuelve la lista de animes tal cual llega
+//Es la parte común de obtenerAnime y obtenerAnimes, así el fetch solo está escrito una vez
+//No lleva export: solo se usa dentro de este archivo
+async function pedirAKitsu(consulta: string): Promise<AnimeKitsu[]> {
+  const respuesta = await fetch(`${KITSU_URL}/anime?${consulta}`, {
     //Guardamos la respuesta una hora, así no preguntamos a Kitsu cada vez que alguien abre la ficha
     next: { revalidate: 3600 },
     //Si Kitsu tarda más de 8 segundos, cortamos la petición y salta el error
@@ -78,8 +78,25 @@ export async function obtenerAnime(slug: string): Promise<Anime | null> {
   // data es el campo de AnimeKitsu que nos interesa, con él obtendremos los datos y los parsearemos a json
   const json: { data?: AnimeKitsu[] } = await respuesta.json();
   // Kitsu siempre devuelve una lista
+  //Si data no viniera, devolvemos una lista vacía para que nada se rompa
+  return json.data ?? [];
+}
+
+//Pide a Kitsu el anime que tiene ese slug
+// Devuelve null si no existe y lanza un error si Kitsu falla
+// ObtenerAnime nos servirá para ver la información de un anime concreto, mientras que ObtenerAnimes, pide todos para llenar el catálogo
+export async function obtenerAnime(slug: string): Promise<Anime | null> {
+  const lista = await pedirAKitsu(`filter[slug]=${encodeURIComponent(slug)}`);
   // Si el slug no existe, la lista viene vacía, por eso cojemos el primero
   // Como solo solicitamos un anime, el data solo devuelve ese, así que será ese ek que adaptaremos a la web
-  const primero = json.data?.[0];
+  const primero = lista[0];
   return primero ? adaptarAnime(primero) : null;
+}
+
+// A continuacion haremos lo mismo que obtener anime pero ahora con los 20 más populares que ofrece la API
+export async function obtenerAnimes(): Promise<Anime[]> {
+  //sort=popularityRank los ordena de más a menos popular y page[limit]=20 nos trae 20 (el máximo que deja Kitsu)
+  const lista = await pedirAKitsu("sort=popularityRank&page[limit]=20");
+  //Aquí sí convertimos la lista entera: map pasa cada anime de Kitsu por adaptarAnime
+  return lista.map(adaptarAnime);
 }
