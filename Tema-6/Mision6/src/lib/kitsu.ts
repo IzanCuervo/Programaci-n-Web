@@ -94,9 +94,14 @@ export async function obtenerAnime(slug: string): Promise<Anime | null> {
 }
 
 // A continuacion haremos lo mismo que obtener anime pero ahora con los 20 más populares que ofrece la API
-export async function obtenerAnimes(): Promise<Anime[]> {
+// También permitiremos que nos permita realizar busquedas de todo el catalogo de la API
+export async function obtenerAnimes(busqueda?: string): Promise<Anime[]> {
   //sort=popularityRank los ordena de más a menos popular y page[limit]=20 nos trae 20 (el máximo que deja Kitsu)
-  const lista = await pedirAKitsu("sort=popularityRank&page[limit]=20");
+ 
+  //Si hay búsqueda, filter[text] busca por parecido entre todos los animes de Kitsu
+  const consulta = busqueda ? `filter[text]=${encodeURIComponent(busqueda)}&page[limit]=20` : "sort=popularityRank&page[limit]=20";
+ 
+  const lista = await pedirAKitsu(consulta)
   //Aquí sí convertimos la lista entera: map pasa cada anime de Kitsu por adaptarAnime
   return lista.map(adaptarAnime);
 }
