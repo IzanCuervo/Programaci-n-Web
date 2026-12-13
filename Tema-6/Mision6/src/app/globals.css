@@ -1,1 +1,26 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+/*Todo el css que sea común a los componentes irá en index.css*/
+
+/*Por defecto dark mira el modo del ordenador. Con @custom-variant hacemos que mire si el html tiene la clase dark, de esta manera podemos cambiarlo con un botón*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* @theme: aquí invento colores. Cada --color-X crea bg-X, text-X y border-X */
+@theme {
+  --color-marca: #ff640a; /* naranja: fondo del botón */
+  --color-marca-claro: #ff8a47; /* naranja claro: al pasar el ratón */
+  --color-marca-oscuro: #b84500; /* naranja oscuro: borde del botón */
+  --color-tinta: #000000; /* negro: letra del botón y fondo oscuro */
+  --color-carbon: #151515; /*Cajas en modo oscuro*/
+  --color-gris: #4a4a4a; /*Texto secundario en claro*/
+  --color-gris-claro: #c4c4c4; /*Texto secundario en oscuro*/
+  --color-gris-suave: #f2f2f2; /*Botón blanco al pasar el ratón*/
+  --color-borde: #d6d6d6; /*Bordes en claro*/
+  --color-borde-oscuro: #3d3d3d; /*Bordes en oscuro*/
+
+  /*El fondo es el mismo dibujo, uno sobre blanco y otro sobre negro*/
+  --background-image-manga: url('/fondo-claro.svg');
+  --background-image-manga-oscuro: url('/fondo-oscuro.svg'); /* personajes sobre negro */
+
+  --font-sans: var(--font-nunito), sans-serif;
+  --container-pagina: 64rem; /*Ancho máximo de la web para que no se estire en pantallas grandes*/
+}
