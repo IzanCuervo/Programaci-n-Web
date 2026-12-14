@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { enlaces } from "@/lib/enlaces";
+import BotonModo from "@/components/BotonModo";
 
 export default function Menu() {
   //No lleva use client ya que no utiliza ni useState ni onclcick por lo tanto forma parte del servidor
@@ -16,7 +17,9 @@ export default function Menu() {
           <Image src="/chibis/zorro.svg" alt="" width={280} height={350} className="h-11 w-auto" />
           CastAnimation
         </Link>
-        <nav aria-label="Menú principal">
+        {/*En móvil los enlaces van los últimos y ocupan la línea de abajo entera, de esta manera el botón de modo queda al lado del nombre*/}
+        {/*A partir de md vuelven a su sitio y ml-auto los empuja a la derecha, como en el menú de la M5*/}
+        <nav aria-label="Menú principal" className="order-last w-full md:order-none md:ml-auto md:w-auto">
           <ul className="flex gap-1 font-bold">
             {enlaces.map((enlace) => (
               <li key={enlace.href}>
@@ -32,6 +35,8 @@ export default function Menu() {
             ))}
           </ul>
         </nav>
+        {/*El menú sigue siendo de servidor: solo el botón de modo es de cliente*/}
+        <BotonModo />
       </div>
     </header>
   );
