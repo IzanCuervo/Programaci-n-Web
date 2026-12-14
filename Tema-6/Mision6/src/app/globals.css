@@ -23,4 +23,40 @@
 
   --font-sans: var(--font-nunito), sans-serif;
   --container-pagina: 64rem; /*Ancho máximo de la web para que no se estire en pantallas grandes*/
+
+  /*Las animaciones de la portada. Cada una ejecuta el @keyframes que tiene su nombre*/
+  --animate-entrada: entrada 0.7s ease-out both;
+  --animate-flotar: flotar 3s ease-in-out infinite;
+  --animate-flotar-lento: flotar 4s ease-in-out infinite;
+  --animate-cinta: cinta 30s linear infinite;
+
+  /*Como los géneros están repetidos, al movernos la mitad volvemos a estar como al principio y no se nota el salto*/
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /*Empieza transparente y más abajo, y acaba visible en su sitio*/
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /*Sube un poco a mitad de la animación y vuelve a bajar*/
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.75rem);
+    }
+  }
 }
