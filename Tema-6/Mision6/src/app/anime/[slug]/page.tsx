@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation"; // Función que enseña la página 404
 import { obtenerAnime } from "@/lib/kitsu";
+import { leerMiLista } from "@/lib/miLista";
+import BotonMiLista from "@/components/BotonMiLista";
 
 // La carpeta [slug] recoge cualquier palabra que vaya después de /anime/
 // Por lo que esta page será común a todos los animes que recojamos de la API 
@@ -47,6 +49,8 @@ export default async function FichaAnime({ params, }: {params: Promise<{ slug: s
             <li className="rounded-xl border-2 border-borde px-3 py-1 dark:border-borde-oscuro">{anime.anio}</li>
           )}
         </ul>
+        {/*La ficha sigue siendo de servidor: aquí miramos si el anime ya está en la lista y se lo pasamos al botón*/}
+        <BotonMiLista slug={anime.slug} enLista={leerMiLista().some((a) => a.slug === anime.slug)} />
         {/*Con whitespace-pre-line respetamos los saltos de línea que trae la sinopsis*/}
         <p className="mt-6 max-w-prose whitespace-pre-line text-gris dark:text-gris-claro">{anime.sinopsis}</p>
       </div>
